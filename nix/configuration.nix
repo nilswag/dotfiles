@@ -38,6 +38,8 @@
       tree
       fastfetch
       alacritty
+
+      wl-clipboard
     ];
   };
 
