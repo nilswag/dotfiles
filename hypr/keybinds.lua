@@ -18,7 +18,6 @@ M.binds = {
   { mainMod .. " + Q", hl.dsp.window.close() },                      -- close window
   { mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }) }, -- toggle floating mode
   { mainMod .. " + P", hl.dsp.window.pseudo()},                      -- toggle pseudo mode
-  -- { mainMod .. " + J", hl.dsp.layout("togglesplit") },              -- toggle dwindle layout split
 
   { mainMod .. " + H", hl.dsp.focus({ direction = "left" }) },  -- focus left
   { mainMod .. " + L", hl.dsp.focus({ direction = "right" }) }, -- focus right
