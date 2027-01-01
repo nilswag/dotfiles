@@ -1,10 +1,18 @@
-{ lib, ...}:
+{ lib, config, ...}:
 
 let
-  configs = [
+  xdgConfigs = [
     "hypr"
   ];
 in {
+    home.username = "nils";
+    home.homeDirectory = "/home/nils";
+
+    xdg.configFile = lib.genAttrs xdgConfigs (name: {
+      source = config.lib.file.mkOutOfStoreSymlink
+        "${config.home.homeDirectory}/dotfiles/${name}";
+    });
+
     programs.git = {
       enable = true;
       settings = {
@@ -13,8 +21,6 @@ in {
         init.defaultBranch = "main";
       };
     };
-
-    xdg.configFile = lib.genAttrs configs (name: { source = ../. + "/${name}"; });
 
     home.stateVersion = "26.11";
   }
