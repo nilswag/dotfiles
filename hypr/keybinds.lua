@@ -10,6 +10,7 @@ M.binds = {
   -- program keybinds --
   ----------------------
   { mainMod .. " + RETURN", hl.dsp.exec_cmd(settings.terminal) }, -- open terminal
+  { mainMod .. " + R", hl.dsp.exec_cmd(settings.menu) }, -- open hyprlauncher (temporary until quickshell config)
 
   --------------------------------
   -- window management keybinds --
@@ -47,12 +48,22 @@ for i = 1, 10 do
   table.insert(M.binds, { mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }) }) -- set workspace move binds
 end
 
+-- laptop multimedia keys for volume and lcd brightness
+if os.getenv("HYPR_LAPTOP") == "1" then
+  local arr = {
+    { "XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true } },
+    { "XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true } },
+    { "XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true } },
+    { "XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true } },
+    { "XF86MonBrightnessUp",  hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true } },
+    { "XF86MonBrightnessDown",hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true } }
+  }
+  for _, v in pairs(arr) do table.insert(M.binds, v) end
+end
+
 function M:config()
   for _, bind in pairs(self.binds) do
-    if type(bind) == "function" 
-      then bind()
-      else hl.bind(table.unpack(bind))
-    end
+    hl.bind(table.unpack(bind))
   end
 end
 
